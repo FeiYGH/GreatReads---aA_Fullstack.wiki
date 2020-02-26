@@ -19,8 +19,6 @@ Note:
 * joins table for user_followers? (user_id, user_id)
 * add joins table for user_books (user_id, book_id)
 * add joins table for book_reviews (user_id, book_id, review_id) 
-* add joins table for review_comments (review_id, comment_id) 
-* add joins table for user_bookshelves (bookshelf_id, book_id, user_id)
 
 # Reviews
 | column name | data type | details                      |
@@ -41,7 +39,7 @@ Note:
 
 ### Associations
 1. has_many comments, likes, genres, references(book_id)
-* add a joins table for review_comments (comment_id, review_id, user_id)
+* add a joins table for review_comments (comment_id, review_id, user_id) ** think I don't need
 * add a joins table review_likes (review_id, likes_id, user_id)
 
 
@@ -73,7 +71,6 @@ Note:
 | ISBN          | integer   | not null, indexed, unique |
 | publisher     | string    | not null                  |
 | pub_date      | string    | not null                  |
-| times_read    | integer   |                           | may not do this one
 
 * index on ISBN, unique: true
 
@@ -81,7 +78,7 @@ Note:
 1. has_many ratings, reviews, genres
 2. has_one status per user_id (I'm not sure how to write this in table)
 * add a joins table for book genres(book_id, genre_id)
-* add a joins table for references (book_id, book_id) ?? 
+
 
 
 
