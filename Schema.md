@@ -44,7 +44,7 @@
 1. has_many comments, likes
 * add a joins table for review_comments (comment_id, review_id, user_id) ** think I don't need joins table for this, Julia please verify 
 
-#Review_Likes joins table
+# Review_Likes joins table
 | column name | data type  | details  |
 |-------------|------------|----------|
 | user_id     | integer    | not null |
@@ -53,7 +53,7 @@
 | likes_id    | integer    | not null |
 
 
-#Status joins table, probably will take out this one. Users can have many books, each book they can put a status
+# Status joins table, probably will take out this one. Users can have many books, each book they can put a status
 | column name | data type  | details                           |
 |-------------|------------|-----------------------------------|
 | user_id     | integer    | not null                          |
@@ -66,7 +66,7 @@
 ### Associations
 1. belongs to user (one per book) 
 
-#Comments
+# Comments
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | not null, primary key |
@@ -77,7 +77,7 @@
 | updated_at  | datetime  | not null              |
 
 
-#Books
+# Books
 | column name   | data type | details                   |
 |---------------|-----------|---------------------------|
 | id            | integer   | not null, primary key     |
@@ -100,7 +100,7 @@
 1. has_many ratings, reviews, genres
 
 
-Ratings Table
+# Ratings Table
 | column name | data type  | details                           |
 |-------------|------------|-----------------------------------|
 | id          | integer    | not null, primary key             |
@@ -109,7 +109,7 @@ Ratings Table
 * rating, inclusion in array[1,2,3,4,5]
 
 
-Book Ratings Joins Table
+# Book Ratings Joins Table
 | column name | data type  | details                           |
 |-------------|------------|-----------------------------------|
 | user_id     | integer    | not null                          |
@@ -118,7 +118,7 @@ Book Ratings Joins Table
 
 * index on user_id, within scope of user_id, book_id must be unique 
 
-#Bookshelves (Tags)
+# Bookshelves (Tags)
 | column name | data type | details                               |
 |-------------|-----------|---------------------------------------|
 | id          | integer   | not null, primary key                 |
@@ -132,7 +132,7 @@ Book Ratings Joins Table
 2. belongs_to user
 
 
-#Genres_of_Books Joins Table (each book can have multiple genres)
+# Genres_of_Books Joins Table (each book can have multiple genres)
 | column name | data type | details                   |
 |-------------|-----------|---------------------------|
 | id          | integer   | not null, primary key     |
