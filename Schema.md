@@ -136,7 +136,7 @@
 |-------------|------------|-----------------------------------|
 | user_id     | integer    | not null                          |
 | book_id     | integer    | not null, unique, scope:user_id    |
-| rating      | integer    | not null                          |
+| rating_id   | integer    | not null                          |
 
 * index on user_id, within scope of user_id, book_id must be unique 
 
