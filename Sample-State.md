@@ -35,7 +35,20 @@
         updated_at: March 10, 2020,
         publisher: "Harlequin Books",
         pub_date: "March 20, 1980"
+      },
+    },
+    bookShelves: {
+      1: {
+        id: 1,
+        title: "feiFaves",
+        user_id: 1     
+      },
+      2: {
+        id: 2,
+        title: "onHotList",
+        user_id: 1     
       }
+    },
     reviews: {
       11: {
         id: 11,
@@ -58,6 +71,62 @@
         book_id: 11  //don't have book with this id right now     
       },
     },
+    comments: {
+      1: {
+        id: 1,
+        comment: "That was a very thoughtful review",
+        created_at: "March 17,2020",
+        user_id: 2,
+        review_id: 11   
+        updated_at: ""     
+      },
+    },
+    likes: {
+      1: {
+        id: 1    
+      },
+      2: {
+        id: 2 
+      }
+    }, 
+    ratings: {
+      1: {
+        id: 1,
+        rating: 1,     
+      },
+      2: {
+        id: 2,
+        rating: 2
+      },
+      3: {
+        id: 3,
+        rating: 3
+      },
+      4: {
+        id: 4,
+        rating: 4
+      },
+      5: {
+        id: 5,
+        rating: 5
+      },
+    }, 
+    genres: {
+      1: {
+        id: 1,
+        genre_name: "fiction",     
+      },
+      2: {
+        id: 2,
+        genre_name: "nonfiction"
+      },
+    }
+    genreOfBooks: {
+      1: {
+        genre_id: 1,
+        book_id: 7,     
+      },
+    }
     bookReviews: {
       1: {
         user_id: 1,
@@ -69,7 +138,7 @@
         book_id: 7,
         review_id: 12     
       }
-    }, STOPPED AROUND HERE
+    }, 
     reviewLikes: {
       1: {
         user_id: 1,
@@ -78,6 +147,25 @@
         likes_id: 1        
       },
     },
+    bookRatings: {
+      1: {
+        user_id: 1,
+        book_id: 7,
+        ratings_id: 3     
+      }
+    }, 
+    statusJoinsTable: {
+      1: {
+        user_id: 1,
+        book_id: 7,
+        status_id: 1     
+      },
+      2: {
+        user_id: 2,
+        book_id: 8,
+        status_id: 1     
+      }
+    }, 
   ui: {
     loading: true/false
   },
