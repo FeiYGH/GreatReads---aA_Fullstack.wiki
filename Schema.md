@@ -20,63 +20,6 @@
 * joins table for user_followers (user_id, user_id), don't think I need joins table
 * add joins table for user_books (user_id, book_id), don't think I need joins table 
 
-# Book Reviews Joins Table
-| column name | data type  | details  |
-|-------------|------------|----------|
-| user_id     | integer    | not null |
-| book_id     | integer    | not null |
-| review_id   | integer    | not null |
-
-
-# Reviews
-| column name | data type | details                      |
-|-------------|-----------|------------------------------|
-| id          | integer   | not null, primary key        |
-| title       | string    | not null                     |
-| description | string    | not null                     |
-| rating      | integer   | not null                     |
-| user_id     | integer   | not null, unique per book_id |
-| created_at  | datetime  | not null                     |
-| spoiler     | boolean   | not null                     |
-| book_id     | integer   | not null                     |
-
-### Associations
-1. has_many comments, likes
-* add a joins table for review_comments (comment_id, review_id, user_id) ** think I don't need joins table for this, Julia please verify 
-
-# Review_Likes joins table
-| column name | data type  | details  |
-|-------------|------------|----------|
-| user_id     | integer    | not null |
-| book_id     | integer    | not null |
-| review_id   | integer    | not null |
-| likes_id    | integer    | not null |
-
-
-# Status joins table, probably will take out this one. Users can have many books, each book they can put a status
-| column name | data type  | details                           |
-|-------------|------------|-----------------------------------|
-| user_id     | integer    | not null                          |
-| book_id     | integer    | not null, unique in scope of user |
-| status      | string     | not null, inclusion               |
-
-* index on book_id, scope: user_id, unique: true
-* status, inclusion in array['Currently Reading', "Want to Read', 'Read']
-
-### Associations
-1. belongs to user (one per book) 
-
-# Comments
-| column name | data type | details               |
-|-------------|-----------|-----------------------|
-| id          | integer   | not null, primary key |
-| comment     | string    | not null              |
-| created_at  | datetime  | not null              |
-| user_id     | integer   | not null              |
-| review_id   | integer   | not null              |
-| updated_at  | datetime  | not null              |
-
-
 # Books
 | column name   | data type | details                   |
 |---------------|-----------|---------------------------|
@@ -98,6 +41,59 @@
 
 ### Associations
 1. has_many ratings, reviews, genres
+
+# Reviews
+| column name | data type | details                      |
+|-------------|-----------|------------------------------|
+| id          | integer   | not null, primary key        |
+| title       | string    | not null                     |
+| description | string    | not null                     |
+| rating      | integer   | not null                     |
+| user_id     | integer   | not null, unique per book_id |
+| created_at  | datetime  | not null                     |
+| spoiler     | boolean   | not null                     |
+| book_id     | integer   | not null                     |
+
+### Associations
+1. has_many comments, likes
+* add a joins table for review_comments (comment_id, review_id, user_id) ** think I don't need joins table for this, Julia please verify 
+
+
+# Book Reviews Joins Table
+| column name | data type  | details  |
+|-------------|------------|----------|
+| user_id     | integer    | not null |
+| book_id     | integer    | not null |
+| review_id   | integer    | not null |
+
+
+# Comments
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| id          | integer   | not null, primary key |
+| comment     | string    | not null              |
+| created_at  | datetime  | not null              |
+| user_id     | integer   | not null              |
+| review_id   | integer   | not null              |
+| updated_at  | datetime  | not null              |
+
+
+# Likes table
+| column name | data type  | details               |
+|-------------|------------|----------             |
+| id          | integer    | not null, primary key |
+
+
+# Review_Likes joins table
+| column name | data type  | details  |
+|-------------|------------|----------|
+| user_id     | integer    | not null |
+| book_id     | integer    | not null |
+| review_id   | integer    | not null |
+| likes_id    | integer    | not null |
+
+
+
 
 
 # Ratings Table
@@ -144,3 +140,15 @@
 ### Associations
 1. has_many books
 
+# Status joins table, probably will take out this one. Users can have many books, each book they can put a status
+| column name | data type  | details                           |
+|-------------|------------|-----------------------------------|
+| user_id     | integer    | not null                          |
+| book_id     | integer    | not null, unique in scope of user |
+| status      | string     | not null, inclusion               |
+
+* index on book_id, scope: user_id, unique: true
+* status, inclusion in array['Currently Reading', "Want to Read', 'Read']
+
+### Associations
+1. belongs to user (one per book) 
