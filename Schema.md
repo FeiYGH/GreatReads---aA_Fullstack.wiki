@@ -99,18 +99,19 @@
 
 * rating, inclusion in array[1,2,3,4,5]
 
-
-# Genres_of_Books Joins Table (each book can have multiple genres)
+# Genres Table (different genres already set when users are not logged in)
 | column name | data type | details                   |
 |-------------|-----------|---------------------------|
 | id          | integer   | not null, primary key     |
 | genre_name  | string    | not null, indexed, unique |
-| book_id     | integer   | not null                  |
 
 *index of genre_name, unique: true
 
-### Associations
-1. has_many books
+# Genres_of_Books Joins Table (each book, multiple genres and each genre, multiple books)
+| column name | data type | details                   |
+|-------------|-----------|---------------------------|
+| genre_id    | integer   | not null                  |
+| book_id     | integer   | not null                  |
 
 
 # Book Reviews Joins Table
@@ -134,7 +135,7 @@
 | column name | data type  | details                           |
 |-------------|------------|-----------------------------------|
 | user_id     | integer    | not null                          |
-| book_id     | integer    | not null, unique,scope:user_id    |
+| book_id     | integer    | not null, unique, scope:user_id    |
 | rating      | integer    | not null                          |
 
 * index on user_id, within scope of user_id, book_id must be unique 
