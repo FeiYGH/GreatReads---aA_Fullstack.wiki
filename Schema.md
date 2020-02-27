@@ -14,11 +14,18 @@
 * index on session_token, unique: true
 
 ### Associations
-1. has_many followers, reviews, bookshelves, books
+1. has_many followers, reviews, bookshelves, books, comments
 Note: 
-* joins table for user_followers? (user_id, user_id)
-* add joins table for user_books (user_id, book_id)
-* add joins table for book_reviews (user_id, book_id, review_id) 
+* joins table for user_followers (user_id, user_id), don't think I need joins table
+* add joins table for user_books (user_id, book_id), don't think I need joins table 
+
+# Book Reviews Joins Table
+| column name | data type  | details  |
+|-------------|------------|----------|
+| user_id     | integer    | not null |
+| book_id     | integer    | not null |
+| review_id   | integer    | not null |
+
 
 # Reviews
 | column name | data type | details                      |
@@ -27,20 +34,34 @@ Note:
 | title       | string    | not null                     |
 | description | string    | not null                     |
 | rating      | integer   | not null                     |
-| status      | string    | not null, inclusion          |
 | user_id     | integer   | not null, unique per book_id |
 | created_at  | datetime  | not null                     |
 | spoiler     | boolean   | not null                     |
-|             |           |                              |
 | book_id     | integer   | not null                     |
 
-* index on user_id, scope: book_id, unique: true
-* status, inclusion in array['Currently Reading', "Want to Read', 'Add Shelf']
-
 ### Associations
-1. has_many comments, likes, genres, references(book_id)
-* add a joins table for review_comments (comment_id, review_id, user_id) ** think I don't need
+1. has_many comments, likes
+* add a joins table for review_comments (comment_id, review_id, user_id) ** think I don't need joins table for this, Julia please verify 
 * add a joins table review_likes (review_id, likes_id, user_id)
+
+#Review_likes joins table
+| column name | data type  | details  |
+|-------------|------------|----------|
+| user_id     | integer    | not null |
+| book_id     | integer    | not null |
+| review_id   | integer    | not null |
+| likes_id    | integer    | not null |
+
+
+#Status joins table, probably will take out this one. Users can have many books, each book they can put a status
+| column name | data type  | details                           |
+|-------------|------------|-----------------------------------|
+| user_id     | integer    | not null                          |
+| book_id     | integer    | not null, unique in scope of user |
+| status      | string     | not null, inclusion               |
+
+* index on book_id, scope: user_id, unique: true
+* status, inclusion in array['Currently Reading', "Want to Read', 'Read']
 
 
 # Comments
@@ -79,10 +100,25 @@ Note:
 2. has_one status per user_id (I'm not sure how to write this in table)
 * add a joins table for book genres(book_id, genre_id)
 
+Ratings Table
+| column name | data type  | details                           |
+|-------------|------------|-----------------------------------|
+| id          | integer    | not null, primary key             |
+| rating      | integer    | not null, inclusion               |
+
+* rating, inclusion in array[1,2,3,4,5]
 
 
+Book Ratings Joins Table
+| column name | data type  | details                           |
+|-------------|------------|-----------------------------------|
+| user_id     | integer    | not null                          |
+| book_id     | integer    | not null, unique,scope:user_id    |
+| rating      | integer    | not null                          |
 
-#Bookshelves
+* index on user_id, book_id must be unique 
+
+#Bookshelves (Tags)
 | column name | data type | details                               |
 |-------------|-----------|---------------------------------------|
 | id          | integer   | not null, primary key                 |
