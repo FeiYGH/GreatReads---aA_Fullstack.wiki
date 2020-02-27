@@ -1,6 +1,4 @@
-Welcome to the GreatReads---aA_Fullstack wiki!
-
-Welcome to the GreatReads-FullStack wiki!
+### Welcome to the GreatReads---aA_Fullstack wiki!
 
 ### GreatReads Design Documents
 
