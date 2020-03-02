@@ -1,0 +1,28 @@
+## HTML
+* GET / StaticPagesController#root
+
+## API Endpoints
+### users
+     * GET /api/users = returns the user information of displayed reviews and for the User Search feature
+     * POST /api/users = sign up
+### session
+     * POST /api/session - log in
+     * DELETE /api/session = log out
+
+## reviews
+     * GET /api/reviews - returns relevant reviews (filtered by data/params)
+     * GET /api/reviews/:id - returns review
+     * POST /api/reviews - creates a review
+     * PATCH /api/reviews/:id - edits a review
+     * DELETE /api/reviews/:id - remove a review
+
+## likes 
+     * POST /api/reviews/:reviewId/likes - likes a review
+     * DELETE /api/reviews/:reviewId/likes - unlike a review
+
+## comment
+     * GET /api/reviews/:reviewId/comments - returns relevant comment (filtered by data/params)
+     * GET /api/reviews/:reviewId/comments/:commentId - returns comment
+     * POST /api/reviews/:reviewId/comments - creates a review
+     * PATCH /api/reviews/:reviewId/comments/:commentId - edits a review
+     * DELETE /api/reviews/:reviewId/comments/:commentId - remove a review
