@@ -23,6 +23,6 @@
 ## comment
      * GET /api/reviews/:reviewId/comments - returns relevant comment (filtered by data/params)
      * GET /api/reviews/:reviewId/comments/:commentId - returns comment
-     * POST /api/reviews/:reviewId/comments - creates a review
-     * PATCH /api/reviews/:reviewId/comments/:commentId - edits a review
-     * DELETE /api/reviews/:reviewId/comments/:commentId - remove a review
+     * POST /api/reviews/:reviewId/comments - creates a comment
+     * PATCH /api/reviews/:reviewId/comments/:commentId - edits a comment
+     * DELETE /api/reviews/:reviewId/comments/:commentId - remove a comment
