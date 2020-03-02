@@ -13,17 +13,17 @@ The following routes, defined in App, will render components between NavBar and 
      * SessionForm
 * /signup
      * SessionForm
-*/review
+* /review
      * BookIndex
           * BookIndexItem
-*/users/:userId
+* /users/:userId
      * ProfileComponent
      * BookIndex
           * BookIndexItem
-*/review/new
+* /review/new
      * ReviewForm
-*/review/:reviewId
+* /review/:reviewId
      * ReviewShow
-*/review/:reviewId/edit
+* /review/:reviewId/edit
      * ReviewForm
 
