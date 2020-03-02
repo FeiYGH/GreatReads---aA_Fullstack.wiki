@@ -13,17 +13,31 @@ The following routes, defined in App, will render components between NavBar and 
      * SessionForm
 * /signup
      * SessionForm
+* /genres
+     * AllBooksIndex
+          * BooksIndexGenre
+               * BookItem
+* /genres/:genreId (since I nested it above, don't know if I need both)
+     * BooksIndexGenre
 * /review
-     * BookIndex
-          * BookIndexItem
+     * ReviewsIndex
+          * ReviewIndexItems
 * /users/:userId
      * ProfileComponent
-     * BookIndex
-          * BookIndexItem
+     * ReviewsIndex
+          * ReviewIndexItem
+* /book/:bookId
+     * BookItem
+
 * /review/new
      * ReviewForm
 * /review/:reviewId
-     * ReviewShow
+     * ReviewItemContainer
 * /review/:reviewId/edit
      * ReviewForm
-
+* /review/reviewId/comment
+     * commentItemContainer
+* /review/reviewId/comment/new
+     * commentFormContainer
+* /review/reviewId/comment/edit
+     * commentFormContainer
