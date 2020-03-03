@@ -16,15 +16,18 @@ The following routes, defined in App, will render components between NavBar and 
 * /review
      * ReviewsIndex
           * ReviewIndexItems
+
 * /book/:bookId
      * BookItem
 * /book/:bookId/review/new
      * ReviewForm
      * So I can pull bookId from ownProps
+
 * /review/:reviewId
-     * ReviewItemContainer
+     * ShowReviewItemContainer
 * /review/:reviewId/edit
-     * ReviewForm
+     * EditReviewFormContainer
+NB: make sure somewhere able to access bookId
 * /review/:reviewId/comment
      * commentItemContainer
 * /review/:reviewId/comment/new
