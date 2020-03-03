@@ -9,21 +9,21 @@ GreatReads, a GoodReads clone, is a social media application that allows user to
 * Users can view books and their reviews
 * Logged in users can edit their own existing reviews
 
-### 4. Likes (03/09/2020, 2 days) 
-* Logged in users can "like" reviews
-* The like count is displayed for each review
-
-### 5. Dashboard and Profile (3/10/2020, 1 day)
-* Users have a private dashboard of other users' reviews
-* Users have a public profile of their own reviews
-
-### 6. Search Users(03/11/2020, 1 day)
-* User can search for other users through text to see that user's profiel
-
-### 7. Comments (03/13/2020, 1.5 days)
+### 4. Comments (03/13/2020, 1.5 days)
 * Users can create comments on reviews
 * Users can see comments on different book reviews
 * Logged in users can edit their comments
 
-### 8. Production README (03/13/2020, 0.5 days)
+### 5. Likes (03/09/2020, 2 days) 
+* Logged in users can "like" reviews
+* The like count is displayed for each review
 
+### 6. Dashboard and Profile (3/10/2020, 1 day)
+* Users have a private dashboard of other users' reviews
+* Users have a public profile of their own reviews
+
+### 7. Production README (03/13/2020, 0.5 days)
+
+Leave out search 
+### 8. Search Users(03/11/2020, 1 day)
+* User can search for other users through text to see that user's profile
