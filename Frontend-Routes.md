@@ -32,6 +32,7 @@ The following routes, defined in App, will render components between NavBar and 
 * /review/:reviewId/comment/edit
      * commentFormContainer
 
+Could have a books home page with all the books on it
 Later, can add: 
 * /users/:userId
      * ProfileComponent
