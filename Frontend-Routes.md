@@ -13,31 +13,33 @@ The following routes, defined in App, will render components between NavBar and 
      * SessionForm
 * /signup
      * SessionForm
+* /review
+     * ReviewsIndex
+          * ReviewIndexItems
+* /book/:bookId
+     * BookItem
+* /book/:bookId/review/new
+     * ReviewForm
+     * So I can pull bookId from ownProps
+* /review/:reviewId
+     * ReviewItemContainer
+* /review/:reviewId/edit
+     * ReviewForm
+* /review/:reviewId/comment
+     * commentItemContainer
+* /review/:reviewId/comment/new
+     * commentFormContainer
+* /review/:reviewId/comment/edit
+     * commentFormContainer
+
+Later, can add: 
+* /users/:userId
+     * ProfileComponent
+     * ReviewsIndex
+          * ReviewIndexItem
 * /genres
      * AllBooksIndex
           * BooksIndexGenre
                * BookItem
 * /genres/:genreId (since I nested it above, don't know if I need both)
      * BooksIndexGenre
-* /review
-     * ReviewsIndex
-          * ReviewIndexItems
-* /users/:userId
-     * ProfileComponent
-     * ReviewsIndex
-          * ReviewIndexItem
-* /book/:bookId
-     * BookItem
-
-* /review/new
-     * ReviewForm
-* /review/:reviewId
-     * ReviewItemContainer
-* /review/:reviewId/edit
-     * ReviewForm
-* /review/reviewId/comment
-     * commentItemContainer
-* /review/reviewId/comment/new
-     * commentFormContainer
-* /review/reviewId/comment/edit
-     * commentFormContainer
