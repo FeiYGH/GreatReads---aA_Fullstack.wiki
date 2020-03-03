@@ -17,12 +17,13 @@
 1. has_many followers, reviews, bookshelves, books, comments.
 
 
-# User_Books Joins Table. User can have many books. Book can have many reviewers.
-
+# User_Books Joins Table. 
 | column name | data type | details  |
 |-------------|-----------|----------|
 | user_id     | integer   | not null |
 | book_id     | integer   | not null |
+* User can have many books. Book can have many reviewers.
+
 
 
 # Books
@@ -109,15 +110,17 @@
 * rating, inclusion in array[1,2,3,4,5]
 
 
-# Status/Bookshelves joins table, probably will take out this one. Users can have many books, each book they can put a status
+# Status/Bookshelves joins table. 
 | column name | data type  | details                           |
 |-------------|------------|-----------------------------------|
 | user_id     | integer    | not null                          |
 | book_id     | integer    | not null, unique in scope of user |
 | status      | string     | not null, inclusion               |
-
+* Users can have many books, each book they can put a status/aka bookshelf
 * index on book_id, scope: user_id, unique: true
 * status, inclusion in array['Currently Reading', "Want to Read', 'Read']
+
+
 
 ### Associations
 1. belongs to user (one per book) 
