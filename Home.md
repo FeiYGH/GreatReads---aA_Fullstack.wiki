@@ -2,7 +2,7 @@
 
 ### GreatReads Design Documents
 
-* GreatReads Live
+* [Live Site](https://greatreads2020.herokuapp.com/#/)
 * [MVP List](https://github.com/FeiYGH/GreatReads---aA_Fullstack/wiki/MVP-List)
 * [Schema](https://github.com/FeiYGH/GreatReads---aA_Fullstack/wiki/Schema) 
 * [Sample State](https://github.com/FeiYGH/GreatReads---aA_Fullstack/wiki/Sample-State) 
